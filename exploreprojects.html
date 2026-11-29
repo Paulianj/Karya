@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karya | Explore Projects</title>
+<!-- Google Font: Plus Jakarta Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app">
+
+    <!-- SIDEBAR UNIVERSAL -->
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.png" alt="Karya Logo">
+            </a>
+        </div>
+
+        <p class="group-label">Main</p>
+
+        <nav class="nav">
+    <a href="index.html" class="side-item">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        Home
+    </a>
+    <a href="exploreprojects.html" class="side-item active">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        Explore projects
+    </a>
+    <a href="applications.html" class="side-item">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        Applications
+    </a>
+    <a href="workspace.html" class="side-item">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Workspace
+    </a>
+    <a href="portfolio.html" class="side-item">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        Portfolio
+    </a>
+</nav>
+
+        <p class="group-label" style="margin-top:10px">Communication</p>
+
+        <nav class="nav">
+            <a href="inbox.html" class="side-item">
+                <span class="ico">✉</span>Inbox
+            </a>
+            <a href="feedback.html" class="side-item">
+                <span class="ico">☑</span>Feedback
+            </a>
+        </nav>
+
+        <div class="side-bottom">
+            <nav class="nav">
+                <a href="profile.html" class="side-item">
+                    <span class="ico">⚙</span>Settings
+                </a>
+                <button type="button" onclick="notify('Help center is a demo item.')">
+                    <span class="ico">ⓘ</span>Help
+                </button>
+            </nav>
+
+            <div class="user">
+                <div class="avatar">●</div>
+                <div>
+                    <b>Full Name</b>
+                    <small>JohnDoe@gmail.com</small>
+                </div>
+                <span class="logout" onclick="window.location.href='signin.html'" title="Log out">
+                    <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                </span>
+            </div>
+        </div>
+    </aside>
+
+<main>
+
+<!-- EXPLORE PROJECTS PAGE -->
+<section id="explore" class="page active">
+
+    <div class="page-head">
+        <div>
+            <h1>Explore projects</h1>
+            <p class="sub">Find a project that fits your goals, skills, and schedule.</p>
+        </div>
+
+        <button id="saved-projects-btn" class="btn" onclick="showSaved()" style="display: flex; align-items: center; gap: 8px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Saved projects · <span id="saved-count">0</span>
+        </button>
+    </div>
+
+    <div class="search-row">
+        <div class="searchbox">
+            <span>⌕</span>
+            <input
+                id="search"
+                placeholder="Search by project, organization, or skill"
+                oninput="renderProjects()"
+            >
+            <button
+                type="button"
+                class="search-clear"
+                id="search-clear"
+                aria-label="Clear search"
+                onclick="clearSearch()"
+                hidden
+            >×</button>
+        </div>
+
+        <select id="sort" onchange="renderProjects()">
+            <option value="newest">Newest</option>
+            <option value="match">Best match</option>
+        </select>
+    </div>
+
+    <div class="catalog">
+
+        <!-- FILTERS -->
+        <aside class="filter-panel collapsed" id="filter-panel">
+            <div class="filter-top">
+                <button
+                    class="filter-toggle"
+                    type="button"
+                    onclick="toggleFilters()"
+                    aria-expanded="false"
+                >
+                    <h3>Filters</h3>
+                    <span id="filter-chevron">&#9662;</span>
+                </button>
+            </div>
+
+            <div class="filter-content" id="filter-content" hidden>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px;">
+                    <strong style="font-size: 13px;">Refine Search</strong>
+                    <button class="text-btn" onclick="clearFilters()" style="font-size: 12px; color: var(--blue2); background:none; border:none; cursor:pointer;">Clear all</button>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <label class="check"><input type="checkbox" value="UX & product" class="filter" data-type="category"> UX & product</label>
+                    <label class="check"><input type="checkbox" value="Research" class="filter" data-type="category"> Research</label>
+                    <label class="check"><input type="checkbox" value="Marketing" class="filter" data-type="category"> Marketing</label>
+                    <label class="check"><input type="checkbox" value="Data & tech" class="filter" data-type="category"> Data & tech</label>
+                </div>
+
+                <div class="filter-group" style="margin-top: 12px;">
+                    <h4>Skills</h4>
+                    <label class="check"><input type="checkbox" value="Figma" class="filter" data-type="skills"> Figma</label>
+                    <label class="check"><input type="checkbox" value="User research" class="filter" data-type="skills"> User research</label>
+                    <label class="check"><input type="checkbox" value="Content design" class="filter" data-type="skills"> Content design</label>
+                </div>
+
+                <button class="btn primary apply-filter" id="apply-filter-btn" onclick="renderProjects()" style="margin-top: 15px; width: 100%;">
+                    Apply filters
+                </button>
+
+                <p id="selected-filter-count" class="sub" style="font-size:11px; text-align:center; margin:8px 0 0">No filters selected</p>
+            </div>
+        </aside>
+
+        <!-- PROJECT CARDS -->
+        <div>
+            <div class="results-head">
+                <strong id="result-count">9 projects</strong>
+                <span id="filter-summary">All projects · No filters applied</span>
+            </div>
+
+            <div id="project-grid" class="project-grid"></div>
+
+            <div class="pagination">
+                <button class="active" onclick="notify('Page 1 selected')">1</button>
+                <button onclick="notify('Page 2 selected in demo')">2</button>
+                <button onclick="notify('Page 3 selected in demo')">3</button>
+                <span>…</span>
+                <button class="arrow" onclick="notify('Next page is a demo action')">→</button>
+            </div>
+
+            <p class="sub" style="font-size:12px; margin-top: 15px;" id="showing">
+                Showing 1–6 of 9 projects
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECT DETAILS PAGE -->
+<section id="details" class="page">
+    <div class="page-head">
+        <div>
+            <h1>Project details</h1>
+            <p class="sub"><a href="#" onclick="showPage('explore');return false" style="color:var(--blue)">Explore projects</a> / Map a food bank volunteer journey</p>
+        </div>
+        <button id="detail-save-btn" class="btn" onclick="toggleSave(1)">□ &nbsp; Save project</button>
+    </div>
+
+    <div class="panel" style="padding:22px;">
+        <span class="badge blue">94% MATCH</span>
+        <h2 style="font-size:25px; margin:10px 0 8px;">Map a food bank volunteer journey</h2>
+        <p class="sub">Harbor Community Food Hub · Community services</p>
+        <button class="btn primary" onclick="showPage('apply')" style="margin-top:15px;">→ &nbsp; Apply for this project</button>
+    </div>
+</section>
+
+<!-- APPLY PAGE -->
+<section id="apply" class="page">
+    <div class="page-head">
+        <div>
+            <h1>Apply for project</h1>
+            <p class="sub">Show the partner why this project is a strong fit.</p>
+        </div>
+    </div>
+    <form id="application-form" class="panel" style="padding:20px;" onsubmit="submitApplication(event)">
+        <h3>Your interest statement</h3>
+        <textarea class="form-control" id="interest" style="margin:10px 0; width:100%; height:100px;" required></textarea>
+        <button type="submit" class="btn primary">Submit Application</button>
+        <button type="button" class="btn" onclick="showPage('details')" style="margin-left:10px;">Back</button>
+    </form>
+</section>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const projects = [
+    { id: 1, badge: "94% match", tone: "green", title: "Map a food bank volunteer journey", org: "Harbor Community Food Hub", category: "UX & product", discipline: "UX research", tags: ["Interviews", "Journey maps"], skills: ["User research", "Figma"], weeks: 4, level: "Developing" },
+    { id: 2, badge: "91% match", tone: "green", title: "Design a climate action microsite", org: "Clean Coast Collective", category: "UX & product", discipline: "Web design", tags: ["Figma", "Content design"], skills: ["Figma", "Content design"], weeks: 3, level: "Developing" },
+    { id: 3, badge: "88% match", tone: "green", title: "Prototype an event check-in flow", org: "City Arts Network", category: "UX & product", discipline: "Product design", tags: ["Wireframing", "Testing"], skills: ["Figma", "User research"], weeks: 5, level: "Intermediate" },
+    { id: 4, badge: "86% match", tone: "green", title: "Research barriers to library access", org: "Northside Public Library", category: "Research", discipline: "Research", tags: ["Surveys", "Synthesis"], skills: ["User research"], weeks: 4, level: "Beginner" },
+    { id: 5, badge: "82% match", tone: "green", title: "Create a youth program dashboard", org: "Open Doors Initiative", category: "Data & tech", discipline: "Data design", tags: ["Data viz", "Figma"], skills: ["Figma", "Data visualization"], weeks: 6, level: "Intermediate" },
+    { id: 6, badge: "79% match", tone: "yellow", title: "Improve a nonprofit onboarding kit", org: "Good Work Alliance", category: "UX & product", discipline: "Service design", tags: ["Workshops", "Systems"], skills: ["User research"], weeks: 3, level: "Developing" },
+    { id: 7, badge: "New", tone: "blue", title: "Build a community campaign plan", org: "Neighborhood Futures", category: "Marketing", discipline: "Marketing", tags: ["Strategy", "Copywriting"], skills: ["Content design"], weeks: 5, level: "Beginner" },
+    { id: 8, badge: "Featured", tone: "yellow", title: "Analyze donor engagement trends", org: "Giving Circle Foundation", category: "Data & tech", discipline: "Data analysis", tags: ["Spreadsheets", "Insights"], skills: ["Data visualization"], weeks: 4, level: "Intermediate" },
+    { id: 9, badge: "Closes soon", tone: "pink", title: "Refresh a community garden brand", org: "Green Block Gardens", category: "Marketing", discipline: "Brand design", tags: ["Identity", "Illustration"], skills: ["Content design"], weeks: 3, level: "Developing" }
+];
+
+let saved = new Set();
+let showOnlySaved = false;
+
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.toggle("active", page.id === id);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleFilters() {
+    const panel = document.getElementById("filter-panel");
+    const content = document.getElementById("filter-content");
+    const chevron = document.getElementById("filter-chevron");
+    const button = document.querySelector(".filter-toggle");
+
+    const opening = panel.classList.contains("collapsed");
+
+    panel.classList.toggle("collapsed", !opening);
+    content.hidden = !opening;
+    button.setAttribute("aria-expanded", String(opening));
+    chevron.innerHTML = opening ? "&#9652;" : "&#9662;";
+}
+
+function clearFilters() {
+    document.querySelectorAll(".filter").forEach(checkbox => {
+        checkbox.checked = false;
+    });
+
+    const searchInput = document.getElementById("search");
+    if (searchInput) searchInput.value = "";
+
+    showOnlySaved = false;
+    renderProjects();
+}
+
+function notify(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.style.display = "block";
+    setTimeout(() => { toast.style.display = "none"; }, 2400);
+}
+
+function toggleSave(id) {
+    if (saved.has(id)) saved.delete(id);
+    else saved.add(id);
+    renderProjects();
+    notify(saved.has(id) ? "Project saved." : "Project removed.");
+}
+
+function renderProjects() {
+    const grid = document.getElementById("project-grid");
+    const query = document.getElementById("search").value.toLowerCase().trim();
+
+    let filtered = projects.filter(p => {
+        const matchesSaved = !showOnlySaved || saved.has(p.id);
+        const text = [p.title, p.org, p.category, ...p.tags].join(" ").toLowerCase();
+        const matchesSearch = !query || text.includes(query);
+        return matchesSaved && matchesSearch;
+    });
+
+    const visibleProjects = filtered.slice(0, 6);
+
+    if (visibleProjects.length) {
+        grid.innerHTML = visibleProjects.map(p => `
+            <article class="card project-card">
+                <div class="card-top">
+                    <span class="badge ${p.tone}">${p.badge}</span>
+                    <button class="bookmark ${saved.has(p.id) ? "saved" : ""}" onclick="toggleSave(${p.id})"></button>
+                </div>
+                <h3>${p.title}</h3>
+                <div class="org">${p.org}</div>
+                <div class="category">◇ &nbsp; ${p.discipline}</div>
+                <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+                <div class="project-meta"><span>${p.weeks} weeks</span><span>${p.level}</span></div>
+                <a class="card-link" href="workspace.html">View project <span>→</span></a>
+            </article>
+        `).join("");
+    } else {
+        grid.innerHTML = `<div class="empty">No projects match your search.</div>`;
+    }
+
+    document.getElementById("result-count").textContent = filtered.length + " projects";
+    document.getElementById("showing").textContent = "Showing 1–" + Math.min(6, filtered.length) + " of " + filtered.length + " projects";
+    document.getElementById('saved-count').textContent = saved.size;
+}
+
+renderProjects();
+</script>
+</body>
+</html>
